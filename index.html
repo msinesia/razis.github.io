@@ -3,101 +3,762 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Novidades em Breve | Site em Construção</title>
+    <title>Razis Tecnologia</title>
+    <!-- Fonte Inter via Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
     <style>
+        /* ==========================================================================
+           1. VARIÁVEIS DE CORES & RESET
+           ========================================================================== */
+        :root {
+            --azul-escuro: #0F0070;
+            --azul-royal: #4164C2;
+            --azul-medio: #66A1E0;
+            --azul-claro: #A2D3F3;
+            --azul-suave: #B2E0F6;
+            --bg-light: #F8FAFC;
+            --white: #FFFFFF;
+            --text-dark: #1E293B;
+            --text-muted: #64748B;
+            --radius: 8px;
+            --shadow: 0 10px 25px -5px rgba(15, 0, 112, 0.08);
+        }
+
         * {
-            box-sizing: border-box;
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
         }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #1e1e2f 0%, #111119 100%);
-            color: #ffffff;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            text-align: center;
-            padding: 20px;
-        }
-        .container {
-            max-width: 600px;
-            padding: 40px 20px;
-        }
-        .icon {
-            font-size: 64px;
-            margin-bottom: 20px;
-            animation: pulse 2s infinite;
-        }
-        h1 {
-            font-size: 2.5rem;
-            margin-bottom: 15px;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-        }
-        p {
-            font-size: 1.1rem;
-            color: #b3b3b3;
-            margin-bottom: 30px;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
             line-height: 1.6;
         }
-        .form-group {
-            display: flex;
-            gap: 10px;
-            max-width: 450px;
+
+        .container {
+            max-width: 1200px;
             margin: 0 auto;
+            padding: 0 24px;
         }
-        input[type="email"] {
-            flex: 1;
-            padding: 15px;
-            border: 1px solid #33334d;
-            border-radius: 8px;
-            background-color: #1a1a26;
-            color: #fff;
-            font-size: 1rem;
+
+        /* ==========================================================================
+           2. CABEÇALHO (HEADER)
+           ========================================================================== */
+        header {
+            background-color: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+			padding: 20px 0;
+            min-height: 150px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 160px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--azul-royal);
+        }
+
+        .btn-header {
+            background-color: var(--azul-royal);
+            color: #FFFFFF !important;
+            padding: 12px 24px;
+            border-radius: var(--radius);
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .btn-header:hover {
+            background-color: var(--azul-escuro);
+			color: #FFFFFF !important;
+        }
+
+        /* ==========================================================================
+           3. HERO SECTION + FORMULÁRIO DE CAPTURA + CONTATO
+           ========================================================================== */
+        .hero {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #FFFFFF 0%, var(--azul-suave) 100%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 44px;
+            color: var(--azul-escuro);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+        }
+
+        .hero-form {
+            background-color: var(--white);
+            padding: 36px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--azul-claro);
+        }
+
+        .hero-form h3 {
+            color: var(--azul-escuro);
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .hero-form p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--azul-escuro);
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--azul-claro);
+            border-radius: var(--radius);
+            font-size: 15px;
             outline: none;
-            transition: border 0.3s;
+            transition: border-color 0.3s;
         }
-        input[type="email"]:focus {
-            border-color: #007bff;
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--azul-royal);
         }
-        button {
-            padding: 15px 25px;
-            background-color: #007bff;
-            color: #fff;
+
+        .btn-submit {
+            width: 100%;
+            background-color: var(--azul-royal);
+            color: var(--white);
+            padding: 14px;
             border: none;
-            border-radius: 8px;
-            font-size: 1rem;
+            border-radius: var(--radius);
+            font-size: 16px;
             font-weight: 600;
             cursor: pointer;
             transition: background-color 0.3s;
+            margin-top: 8px;
         }
-        button:hover {
-            background-color: #0056b3;
+
+        .btn-submit:hover {
+            background-color: var(--azul-escuro);
         }
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-            100% { transform: scale(1); }
+
+        /* ==========================================================================
+           4. MÉTRICAS / PROVA SOCIAL
+           ========================================================================== */
+        .metrics {
+            background-color: var(--azul-escuro);
+            color: var(--white);
+            padding: 40px 0;
         }
-        @media (max-width: 480px) {
-            h1 { font-size: 2rem; }
-            .form-group { flex-direction: column; }
-            button { width: 100%; }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            text-align: center;
+            gap: 24px;
+        }
+
+        .metric-item h2 {
+            font-size: 38px;
+            color: var(--azul-suave);
+        }
+
+        .metric-item p {
+            font-size: 15px;
+            opacity: 0.9;
+        }
+
+        /* ==========================================================================
+           5. SOLUÇÕES E SERVIÇOS / IDENTIDADE
+           ========================================================================== */
+        .solutions {
+            padding: 96px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 60px auto;
+        }
+
+        .section-header h2 {
+            font-size: 32px;
+            color: var(--azul-escuro);
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .card {
+            background-color: var(--white);
+            padding: 32px;
+            border-radius: var(--radius);
+            border: 1px solid #E2E8F0;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--azul-medio);
+        }
+
+        .card-icon {
+            width: 52px;
+            height: 52px;
+            background-color: var(--azul-suave);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: var(--azul-escuro);
+        }
+
+        .card-icon svg {
+            width: 26px;
+            height: 26px;
+            stroke: var(--azul-escuro);
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .card h3 {
+            font-size: 20px;
+            color: var(--azul-escuro);
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        /* ==========================================================================
+           6. SEÇÃO CTA FINAL
+           ========================================================================== */
+        .cta-final {
+            background: linear-gradient(135deg, var(--azul-escuro) 0%, var(--azul-royal) 100%);
+            color: var(--white);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            font-size: 36px;
+            margin-bottom: 16px;
+        }
+
+        .cta-content p {
+            font-size: 18px;
+            color: var(--azul-suave);
+            margin-bottom: 32px;
+        }
+
+        .btn-cta-white {
+            background-color: var(--white);
+            color: var(--azul-escuro);
+            padding: 16px 32px;
+            border-radius: var(--radius);
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-block;
+            transition: background-color 0.3s;
+        }
+
+        .btn-cta-white:hover {
+            background-color: var(--azul-suave);
+        }
+
+        /* ==========================================================================
+           7. RODAPÉ
+           ========================================================================== */
+        footer {
+            background-color: #070038;
+            color: var(--white);
+            padding: 40px 0 20px 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+        }
+
+        .footer-logo {
+            background-color: var(--white);
+            padding: 6px 12px;
+            border-radius: var(--radius);
+            display: inline-block;
+        }
+
+        .footer-logo img {
+            height: 100px;
+            width: auto;
+            display: block;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 16px;
+        }
+
+        .footer-social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+        }
+
+        .footer-social-icon:hover {
+            background-color: var(--azul-royal);
+        }
+
+        .footer-social-icon svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--white);
+        }
+
+        .footer-copy {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 14px;
+            color: var(--azul-claro);
+        }
+
+        /* ==========================================================================
+           8. RESPONSIVIDADE
+           ========================================================================== */
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-text {
+                text-align: center;
+            }
+            .hero-text h1 {
+                font-size: 32px;
+            }
+            .nav-links {
+                display: none;
+            }
+            .metrics-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            .footer-grid {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
         }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <!-- Ícone visual (pode ser substituído pela sua logo <img src="logo.png">) -->
-        <div class="icon">RAZIS TECNOLOGIA</div>
-        
-        <h1>Estamos preparando algo incrível!</h1>
-        <p>Nosso site está em construção para trazer a melhor experiência possível para você.</p>
-        
-    </div>
+    <!-- CABEÇALHO -->
+    <header>
+        <div class="container navbar">
+            <a href="#" class="logo-container">
+                <img src="logo_principal_png.png" alt="Razis Tecnologia Logo" class="logo-img">
+            </a>
+            <ul class="nav-links">
+                <li><a href="#servicos">Nossos Serviços</a></li>
+                <li><a href="#identidade">Nossa Identidade</a></li>
+                <li><a href="#contato" class="btn-header">Falar com um Especialista</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- HERO SECTION + FORMULÁRIO + CONTATO DIRETO -->
+    <section class="hero" id="contato">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <h1>A Razis Tecnologia é uma Consultoria Especializada em Arquitetura, Engenharia e Gestão de Projetos de Dados</h1>
+                <p>Atuamos desde o desenho da solução ao planejamento e acompanhamento da entrega do projeto: estruturamos seu ecossistema de dados com padrão e governança corporativa.</p>
+            </div>
+            
+            <!-- FORMULÁRIO DE CAPTURA DE LEADS -->
+            <div class="hero-form">
+                <h3>Solicitar Avaliação do Meu Ecossistema de Dados</h3>
+                <p>Preencha os dados abaixo para entrarmos em contato.</p>
+                
+                <form action="#" method="POST">
+                    <div class="form-group">
+                        <label for="nome">Nome Completo</label>
+                        <input type="text" id="nome" name="nome" placeholder="Seu nome" required>
+                    </div>
+					
+					<div class="form-group">
+                        <label for="empresa">Nome da Empresa</label>
+                        <input type="text" id="empresa" name="empresa" placeholder="Sua empresa" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">E-mail Corporativo</label>
+                        <input type="email" id="email" name="email" placeholder="seuemail@empresa.com" pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" title="Informe um e-mail válido com domínio completo (ex: nome@empresa.com)" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="whatsapp">WhatsApp / Telefone</label>
+                        <input type="tel" id="whatsapp" name="whatsapp" placeholder="(00) 00000-0000" maxlength="15" pattern="^\(\d{2}\)\s\d{4,5}-\d{4}$" title="Informe o telefone completo com DDD no formato (00) 00000-0000 ou (00) 0000-0000" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="necessidade">Qual a sua principal necessidade?</label>
+                        <select id="necessidade" name="necessidade" required>
+                            <option value="arquitetura">Arquitetura de Dados & Soluções</option>
+                            <option value="engenharia">Engenharia de Dados</option>
+                            <option value="gestao">Gestão de Projetos de Dados</option>
+                            <option value="outro">Outro</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Agendar Avaliação</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- MÉTRICAS / PROVA SOCIAL -->
+    <section class="metrics">
+        <div class="container metrics-grid">
+            <div class="metric-item">
+                <h2>14 Anos</h2>
+                <p>De Experiência em TI</p>
+            </div>
+            <div class="metric-item">
+                <h2>9 Anos</h2>
+                <p>Em Arquitetura de Dados & Soluções</p>
+            </div>
+            <div class="metric-item">
+                <h2>+12 Clientes</h2>
+                <p>Atendidos em Projetos Críticos</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOLUÇÕES -->
+    <section class="solutions" id="servicos">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nossos Serviços</h2>
+                <p>Estruturamos ativos de dados para acelerar o crescimento do seu negócio.</p>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <!-- Ícone Tecnológico: Arquitetura de Dados (Database/Structure) -->
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+                    </div>
+                    <h3>Arquitetura de Dados & Soluções</h3>
+                    <p>Projetamos plataformas de dados sob medida (em nuvem ou híbridas) para transformar dados brutos em ativos estratégicos. Elevamos a maturidade data-driven da sua empresa alinhando alta performance, segurança, governança e otimização de custos de infraestrutura.</p>
+                </div>
+
+                <div class="card">
+                    <!-- Ícone Tecnológico: Engenharia de Dados (Pipeline/Cpu) -->
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="15" x2="23" y2="15"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="15" x2="4" y2="15"></line></svg>
+                    </div>
+                    <h3>Engenharia de Dados</h3>
+                    <p>Construimos e automatizamos pipelines de integração (ETL/ELT) para processar grandes volumes de dados. Estruturamos o ambiente para alimentar Analytics/BI, estratégias de Marketing, integração entre sistemas transacionais e iniciativas avançadas de IA (Machine Learning, IA Generativa e Agentes).</p>
+                </div>
+
+                <div class="card">
+                    <!-- Ícone Tecnológico: Gestão de Projetos em Dados (Analytics/Kanban Board) -->
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                    </div>
+                    <h3>Gestão de Projetos em Dados</h3>
+                    <p>Gerenciamos o ciclo de vida do projeto, do planejamento à entrega, seguindo metodologias ágeis. Unimos direcionamento técnico e acompanhamento contínuo para garantir entregas no prazo, com alta qualidade e alinhadas às metas do negócio.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NOSSA IDENTIDADE -->
+    <section class="solutions" id="identidade" style="background-color: #ffffff;">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nossa Identidade</h2>
+                <p>Conheça os pilares que guiam a nossa trajetória e entregas.</p>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <!-- Ícone Único: Missão (Foco / Alvo Tecnológico) -->
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+                    </div>
+                    <h3>Nossa Missão</h3>
+                    <p>Conectar PMEs ao padrão de excelência em dados de grandes empresas, viabilizando o uso estratégico da tecnologia — assim como já fazem os líderes de mercado — para transformar dados em um motor de lucratividade e expansão.</p>
+            
+					<p class="mission-subtitle">Como fazemos isso na prática?</p>
+					
+					<p>Trazendo nossa vivência em projetos críticos, em multinacionais, para garantir:</p>
+					</br>
+					<ul class="mission-list">
+					  <li><strong>Soluções Sob Medida:</strong> Arquitetura e engenharia de dados ágeis, desenhadas exatamente para a realidade e objetivos do seu negócio.</li>
+					  <li><strong>Prontidão para IA e Inovação:</strong> Estruturação e governança de dados para preparar sua empresa para o próximo nível, viabilizando projetos de Ciência de Dados, IA Generativa e Agentes Autônomos.</li>
+					  <li><strong>Decisões Seguras e Predições:</strong> Dados confiáveis, centralizados e integrados para você planejar os próximos passos com previsibilidade e antecipar tendências de mercado.</li>
+					  <li><strong>Eficiência e Novas Receitas:</strong> Otimização de processos para reduzir custos invisíveis e inteligência aplicada para identificar e destravar oportunidades ocultas de faturamento.</li>
+					</ul>
+                </div>
+
+                <div class="card">
+                    <!-- Ícone Único: Visão (Radar / Visão do Futuro) -->
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 12L19 5"></path><path d="M12 2a10 10 0 0 1 10 10"></path></svg>
+                    </div>
+                    <h3>Nossa Visão</h3>
+                    <p>Ser o parceiro tecnológico de Pequenas e Médias Empresas, caminhando lado a lado em cada etapa da sua evolução para transformar a tecnologia em um pilar sustentável de escala e competitividade.</p>
+            
+					<p class="vision-subtitle">Como enxergamos essa jornada:</p>
+					
+					<ul class="vision-list">
+					  <li><strong>Curto Prazo:</strong> Organizar a casa, eliminando desperdícios técnicos e estruturando dados confiáveis.</li>
+					  <li><strong>Médio Prazo:</strong> Otimizar as operações e dar velocidade para a tomada de decisões estratégicas.</li>
+					  <li><strong>Longo Prazo:</strong> Sustentar o crescimento contínuo, garantindo que a tecnologia impulsione a expansão e o lucro do negócio.</li>
+					</ul>
+                </div>
+
+                <div class="card">
+                    <!-- Ícone Único: Valores (Escudo / Segurança & Integridade) -->
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    </div>
+                    <h3>Nossos Valores</h3>
+                    <div class="values-list">
+              
+					  <div class="value-item">
+						<div class="value-content">
+						  <h4>Cultura de Dados (Data-Driven): </h4>
+						  <p>Não desenhamos arquiteturas apenas pela tecnologia; desenhamos para o negócio. Acreditamos que dados organizados e livres de "achismos" são a ferramenta mais poderosa para gerar eficiência operacional, mitigar riscos e maximizar a lucratividade.</p>
+						</div>
+					  </div>
+					  </br>
+					  <div class="value-item">
+						<div class="value-content">
+						  <h4>Inteligência e Inovação como Alavancas de Crescimento: </h4>
+						  <p>Estruturamos dados para que eles gerem vantagens comerciais reais e preparem o seu negócio para o futuro. Garantimos a base sólida para a sua empresa avançar com segurança em novas estratégias, projetos de Inteligência Artificial (IA) e ferramentas de marketing e vendas.</p>
+						</div>
+					  </div>
+					  </br>
+					  <div class="value-item">
+						<div class="value-content">
+						  <h4>Aliança de Longo Prazo: </h4>
+						  <p>Assumimos o papel de parceiro tecnológico, combinando consultoria estratégica especializada e execução, para apoiar e sustentar o crescimento dos nossos clientes no curto, médio e longo prazo.</p>
+						</div>
+					  </div>
+
+					</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="cta-final">
+        <div class="container cta-content">
+            <h2>Conecte sua estratégia de negócio a um ecossistema de dados de alta performance</h2>
+            <p>Agende uma conversa com um de nossos especialistas para avaliarmos o seu cenário atual.</p>
+            <a href="mailto:comercial@razis.com.br" class="btn-cta-white">comercial@razis.com.br</a>
+        </div>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-logo">
+                    <img src="logo_principal_png.png" alt="Razis Tecnologia Logo">
+                </div>
+                
+                <!-- ÍCONES SOCIAIS RODAPÉ -->
+                <div class="footer-socials">
+                    <a href="https://wa.me/5511970783388" target="_blank" rel="noopener" class="footer-social-icon" title="WhatsApp">
+                        <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                    </a>
+                    <a href="mailto:comercial@razis.com.br" class="footer-social-icon" title="E-mail">
+                        <svg viewBox="0 0 24 24"><path d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.035l-9.517 7.713-9.518-7.713zm5.694 6.788l3.824 3.099 3.83-3.104 5.612 6.817h-18.779l5.513-6.812zm9.208-1.074l4.616-3.741v9.348l-4.616-5.607z"/></svg>
+                    </a>
+                    <a href="https://www.linkedin.com/company/razistecnologia/" target="_blank" rel="noopener" class="footer-social-icon" title="LinkedIn">
+                        <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                    </a>
+                    <a href="https://www.instagram.com/razistecnologia" target="_blank" rel="noopener" class="footer-social-icon" title="Instagram">
+                        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-copy">
+                <p>&copy; 2023 - 2026 Razis Tecnologia. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+	<script>
+		const scriptURL = 'https://script.google.com/macros/s/AKfycbwXwMat7kvpS8gItuprGZn0nqHflGN7v-2tl1MwlEUhVMl34a3JM22UrX6cIfzGDTqSHw/exec';
+		const form = document.querySelector('.hero-form form');
+		const whatsappInput = document.querySelector('#whatsapp');
+
+		whatsappInput.addEventListener('input', e => {
+			let value = e.target.value.replace(/\D/g, ''); // Mantém apenas números
+			
+			if (value.length > 11) value = value.slice(0, 11);
+
+			if (value.length > 6) {
+				if (value.length > 10) {
+					// Celular: (11) 99999-9999
+					value = value.replace(/^(\d{2})(\d{5})(\d{4})$/, '($1) $2-$3');
+				} else {
+					// Fixo: (11) 3333-4444
+					value = value.replace(/^(\d{2})(\d{4})(\d{0,4})$/, '($1) $2-$3');
+				}
+			} else if (value.length > 2) {
+				value = value.replace(/^(\d{2})(\d{0,5})$/, '($1) $2');
+			} else if (value.length > 0) {
+				value = value.replace(/^(\d{0,2})$/, '($1');
+			}
+
+			e.target.value = value;
+			e.target.setCustomValidity(''); // Limpa mensagens de erro ao digitar
+		});
+		form.addEventListener('submit', e => {
+		
+			const apenasNumeros = whatsappInput.value.replace(/\D/g, '');
+			if (apenasNumeros.length !== 10 && apenasNumeros.length !== 11) {
+				e.preventDefault();
+				whatsappInput.setCustomValidity('Por favor, preencha o número completo com DDD (ex: (11) 99999-9999).');
+				whatsappInput.reportValidity();
+				return;
+			}
+			if (!form.checkValidity()) {
+				e.preventDefault();
+				form.reportValidity();
+				return;
+			}
+			
+			e.preventDefault();
+			
+			const btn = form.querySelector('.btn-submit');
+			const btnOriginalText = btn.innerText;
+			btn.innerText = 'Enviando...';
+			btn.disabled = true;
+
+			const data = {
+				nome: form.querySelector('#nome').value,
+				empresa: form.querySelector('#empresa').value,
+				email: form.querySelector('#email').value,
+				whatsapp: form.querySelector('#whatsapp').value,
+				necessidade: form.querySelector('#necessidade').value
+			};
+
+			fetch(scriptURL, {
+				method: 'POST',
+				mode: 'no-cors',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify(data)
+			})
+			.then(() => {
+				alert('Recebemos sua solicitação! Em breve um especialista entrará em contato.');
+				form.reset();
+			})
+			.catch(error => {
+				alert('Erro ao enviar. Por favor, tente novamente.');
+				console.error('Erro:', error);
+			})
+			.finally(() => {
+				btn.innerText = btnOriginalText;
+				btn.disabled = false;
+			});
+		});
+	</script>
 
 </body>
 </html>
