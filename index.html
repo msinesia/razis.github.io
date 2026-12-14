@@ -130,15 +130,15 @@
         }
 
         .hero-text h1 {
-            font-size: 44px;
+            font-size: 60px;
             color: var(--azul-escuro);
             line-height: 1.2;
             margin-bottom: 20px;
         }
 
         .hero-text p {
-            font-size: 18px;
-            color: var(--text-muted);
+            font-size: 45px;
+            color: var(--azul-escuro);
             margin-bottom: 32px;
         }
 
@@ -217,7 +217,7 @@
 
         .metrics-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(4, 1fr);
             text-align: center;
             gap: 24px;
         }
@@ -253,6 +253,7 @@
 
         .section-header p {
             color: var(--text-muted);
+			font-size: 19px;
         }
 
         .cards-grid {
@@ -449,7 +450,7 @@
                 <img src="./LOGO_PRINCIPAL_PNG.png" alt="Razis Tecnologia Logo" class="logo-img">
             </a>
             <ul class="nav-links">
-                <li><a href="#servicos">Nossos Serviços</a></li>
+				<li><a href="#servicos">Nossos Serviços</a></li>
                 <li><a href="#identidade">Nossa Identidade</a></li>
                 <li><a href="#contato" class="btn-header">Falar com um Especialista</a></li>
             </ul>
@@ -460,14 +461,12 @@
     <section class="hero" id="contato">
         <div class="container hero-grid">
             <div class="hero-text">
-                <h1>A Razis Tecnologia é uma Consultoria Especializada em Arquitetura, Engenharia e Gestão de Projetos de Dados</h1>
-                <p>Atuamos desde o desenho da solução ao planejamento e acompanhamento da entrega do projeto: estruturamos seu ecossistema de dados com padrão e governança corporativa.</p>
+				<p>Consultoria Especializada em Arquitetura de Soluções & Dados, Engenharia de Dados e Gestão de Projetos de Tecnologia.</p>
             </div>
             
             <!-- FORMULÁRIO DE CAPTURA DE LEADS -->
             <div class="hero-form">
-                <h3>Solicitar Avaliação do Meu Ecossistema de Dados</h3>
-                <p>Preencha os dados abaixo para entrarmos em contato.</p>
+                <h3>Falar com um Especialista</h3>
                 
                 <form action="#" method="POST">
                     <div class="form-group">
@@ -495,34 +494,38 @@
                         <select id="necessidade" name="necessidade" required>
                             <option value="arquitetura">Arquitetura de Dados & Soluções</option>
                             <option value="engenharia">Engenharia de Dados</option>
-                            <option value="gestao">Gestão de Projetos de Dados</option>
-                            <option value="outro">Outro</option>
+                            <option value="gestao">Gestão de Projetos de Tecnologia</option>
+                            <option value="outro">Outros</option>
                         </select>
                     </div>
 
-                    <button type="submit" class="btn-submit">Agendar Avaliação</button>
+                    <button type="submit" class="btn-submit">Enviar</button>
                 </form>
             </div>
         </div>
     </section>
 
     <!-- MÉTRICAS / PROVA SOCIAL -->
-    <section class="metrics">
-        <div class="container metrics-grid">
-            <div class="metric-item">
-                <h2>14 Anos</h2>
-                <p>De Experiência em TI</p>
-            </div>
-            <div class="metric-item">
-                <h2>9 Anos</h2>
-                <p>Em Arquitetura de Dados & Soluções</p>
-            </div>
-            <div class="metric-item">
-                <h2>+12 Clientes</h2>
-                <p>Atendidos em Projetos Críticos</p>
-            </div>
-        </div>
-    </section>
+	<section class="metrics">
+		<div class="container metrics-grid">
+			<div class="metric-item">
+				<h2>+14 Anos</h2>
+				<p>De Experiência no Mercado de TI</p>
+			</div>
+			<div class="metric-item">
+				<h2>+9 Anos</h2>
+				<p>De Experiência em Arquitetura de Soluções &amp; Dados</p>
+			</div>
+			<div class="metric-item">
+				<h2>+12 Clientes</h2>
+				<p>Atendidos em Projetos Críticos</p>
+			</div>
+			<div class="metric-item">
+				<h2>+40 Projetos</h2>
+				<p>Entregues com Sucesso</p>
+			</div>
+		</div>
+	</section>
 
     <!-- SOLUÇÕES -->
     <section class="solutions" id="servicos">
@@ -538,7 +541,7 @@
                     <div class="card-icon">
                         <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
                     </div>
-                    <h3>Arquitetura de Dados & Soluções</h3>
+                    <h3>Arquitetura de Soluções & Dados</h3>
                     <p>Projetamos plataformas de dados sob medida (em nuvem ou híbridas) para transformar dados brutos em ativos estratégicos. Elevamos a maturidade data-driven da sua empresa alinhando alta performance, segurança, governança e otimização de custos de infraestrutura.</p>
                 </div>
 
@@ -548,7 +551,7 @@
                         <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="15" x2="23" y2="15"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="15" x2="4" y2="15"></line></svg>
                     </div>
                     <h3>Engenharia de Dados</h3>
-                    <p>Construimos e automatizamos pipelines de integração (ETL/ELT) para processar grandes volumes de dados. Estruturamos o ambiente para alimentar Analytics/BI, estratégias de Marketing, integração entre sistemas transacionais e iniciativas avançadas de IA (Machine Learning, IA Generativa e Agentes).</p>
+                    <p>Construimos e automatizamos pipelines de integração (ETL/ELT) para processar grandes volumes de dados. Estruturamos o ambiente para alimentar Analytics/BI, estratégias de Marketing, integração entre sistemas transacionais e iniciativas avançadas de IA (Machine Learning, IA Generativa e Agentes de IA).</p>
                 </div>
 
                 <div class="card">
@@ -556,8 +559,8 @@
                     <div class="card-icon">
                         <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
                     </div>
-                    <h3>Gestão de Projetos em Dados</h3>
-                    <p>Gerenciamos o ciclo de vida do projeto, do planejamento à entrega, seguindo metodologias ágeis. Unimos direcionamento técnico e acompanhamento contínuo para garantir entregas no prazo, com alta qualidade e alinhadas às metas do negócio.</p>
+                    <h3>Gestão de Projetos em Tecnologia</h3>
+                    <p>Gerenciamos o ciclo de vida dos seus projetos, do planejamento à entrega, seguindo metodologias ágeis. Unimos direcionamento técnico e acompanhamento contínuo para garantir entregas no prazo, com alta qualidade e alinhadas às metas do negócio.</p>
                 </div>
             </div>
         </div>
@@ -578,7 +581,7 @@
                         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
                     </div>
                     <h3>Nossa Missão</h3>
-                    <p>Conectar PMEs ao padrão de excelência em dados de grandes empresas, viabilizando o uso estratégico da tecnologia — assim como já fazem os líderes de mercado — para transformar dados em um motor de lucratividade e expansão.</p>
+                    <p>Conectar PMEs ao padrão de excelência em arquitetura de soluções & dados de grandes empresas, viabilizando o uso estratégico da tecnologia — assim como já fazem os líderes de mercado — para transformar dados em um motor de lucratividade e expansão.</p>
             
 					<p class="mission-subtitle">Como fazemos isso na prática?</p>
 					
@@ -586,7 +589,7 @@
 					</br>
 					<ul class="mission-list">
 					  <li><strong>Soluções Sob Medida:</strong> Arquitetura e engenharia de dados ágeis, desenhadas exatamente para a realidade e objetivos do seu negócio.</li>
-					  <li><strong>Prontidão para IA e Inovação:</strong> Estruturação e governança de dados para preparar sua empresa para o próximo nível, viabilizando projetos de Ciência de Dados, IA Generativa e Agentes Autônomos.</li>
+					  <li><strong>Prontidão para IA e Inovação:</strong> Estruturação e governança de dados para preparar sua empresa para o próximo nível, viabilizando projetos de Ciência de Dados, IA Generativa e Agentes de IA.</li>
 					  <li><strong>Decisões Seguras e Predições:</strong> Dados confiáveis, centralizados e integrados para você planejar os próximos passos com previsibilidade e antecipar tendências de mercado.</li>
 					  <li><strong>Eficiência e Novas Receitas:</strong> Otimização de processos para reduzir custos invisíveis e inteligência aplicada para identificar e destravar oportunidades ocultas de faturamento.</li>
 					</ul>
